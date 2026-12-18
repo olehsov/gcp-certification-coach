@@ -55,7 +55,7 @@ Skill-specific:
 ## E. Tracker template (ARCHITECTURE §5)
 
 - [x] E0 (0.3.0) Plugin folder holds only Markdown, text, JSON, YAML and PNG by content detection (libmagic and Magika), no `#!`, no package-manager files, UTF-8 without NUL — `scripts/check-file-types.sh` in pre-push, CI and zip build; inventory in the 0.3.0 changelog
-- [x] E1 `templates/tracker.html` (shipped as `tracker-template.json`) follows the artifact page contract in CLAUDE.md — starts with `<title>`, viewport-fit meta and `<style>`; no doctype/html/head/body; tokens on `:root` with both dark blocks; only Google Fonts; no external scripts
+- [x] E1 `templates/tracker.html` (shipped as `tracker-template.json`) follows the artifact page contract in CLAUDE.md — starts with `<title>`, viewport-fit meta and `<style>`; no doctype/html/head/body; tokens on `:root` with both dark blocks; system fonts only (0.3.1); no external scripts, images or stylesheets
 - [x] E2 Implements schema v1 collections and all page sections in §5.4 — collections meta/settings, activities, modules, concepts, log, misconceptions, mocks; sections 1–10 of §5.4 (notices rendered at the top so warnings are seen first)
 - [x] E3 Readiness label switches between "Course readiness" and "Exam readiness" (FR-10) — header label from `settings.mode`; verified in a mock-db harness (Full → "Exam readiness", Course → "Course readiness")
 - [x] E4 Effective level and decay computed for display (§6.5), statuses per §6.4 — `effLevel`, `overdueDays`, `moduleStats` implement §6.3–6.6 and §6.8–6.9 from `settings.scoring`; `pauseHistory` added to settings for exact paused-day exclusion (ARCHITECTURE §5.2/§6.5 updated)
@@ -172,7 +172,7 @@ Audit of `plugins/gcp-cert-coach` against https://claude.com/docs/plugins/pre-su
 | Row | Result | Evidence |
 |---|---|---|
 | Folder holds `.claude-plugin/plugin.json`; one plugin per submission | pass | path `plugins/gcp-cert-coach`; marketplace lists one plugin |
-| Paths inside the plugin folder; no hooks, MCP servers or commands | pass | only `icon` (`./assets/icon.png`); no `hooks/`, `.mcp.json` |
+| Paths inside the plugin folder; no hooks, MCP servers or commands | pass | no path fields (`icon` removed in 0.3.1); no `hooks/`, `.mcp.json` |
 | No symlinks, submodules, LFS; no `.gitattributes` | pass | none found |
 | No `.DS_Store`, `Thumbs.db`, `desktop.ini`, `__MACOSX` in the plugin | pass | none tracked or on disk in the plugin folder |
 | Valid file names; path characters; no case collisions | pass | checked |
@@ -185,10 +185,10 @@ Audit of `plugins/gcp-cert-coach` against https://claude.com/docs/plugins/pre-su
 | README at least 40 words outside code | pass | plugin README |
 | `LICENSE` in plugin folder and `license` in `plugin.json` | pass | MIT, identical to root (checked in CI) |
 | Non-image files under 256 KiB; at most 512 files | pass | largest 40 KiB; 50 files |
-| Only text and PNG/JPEG/GIF/WebP/fonts | pass | one valid PNG |
-| Bundled image shown in README with Markdown image syntax | fixed | icon added to plugin README |
+| Only text and PNG/JPEG/GIF/WebP/fonts | fixed | one valid PNG, `.claude-plugin/icon.png`; no other image or font (0.3.1) |
+| No text names or points to an image or font (directory policy check) | fixed | README image, `icon` field and web font link removed in 0.3.1; enforced by `scripts/check-file-types.sh` |
 | Skill front matter valid, `description` is text | pass | 9 of 9 skills, keys `name` and `description` only |
 | Component spelling (`skills/<name>/SKILL.md`) | pass | checked |
-| README discloses everything run, sent, fetched | fixed | new section lists hosts incl. Google Fonts, browser check, storage |
+| README discloses everything run, sent, fetched | fixed | section lists hosts, browser check, storage |
 | Launchers, registries, credentials, lockfiles, unreadable programs | pass | none; the plugin ships no scripts (0.3.0, ADR 0011) |
 

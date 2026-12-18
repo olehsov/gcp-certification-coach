@@ -24,4 +24,5 @@ A Markdown file holding the page in an html fence was tested and is still detect
 - The plugin runs no code of its own; the README's "runs" section says so.
 - Seed equivalence with the old script was verified for three learner setups (documents and plan estimates equal, apart from timestamps).
 - Editing the page or the pack requires running `scripts/build-plugin-data.py` (PyYAML) and committing the result; CI catches a forgotten run.
+- Amended in 0.3.1: the directory policy check also refuses images and fonts it cannot check. The single PNG is `.claude-plugin/icon.png`, and no text in the plugin folder names an image or font file; the tracker page uses system fonts. `scripts/check-file-types.sh` enforces both.
 - Learner writes after the static seed update existing documents, so each is pinned with `if_version`.

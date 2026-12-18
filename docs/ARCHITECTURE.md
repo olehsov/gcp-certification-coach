@@ -74,8 +74,6 @@ gcp-certification-coach/
 │       │   ├── sync/        SKILL.md · references/
 │       │   ├── rebuild/     SKILL.md · references/ (migrations) · assets/tracker-template.json (identical copy)
 │       │   └── reset/       SKILL.md
-│       ├── assets/
-│       │   └── icon.png                  # original plugin icon (no third-party marks), referenced by plugin.json
 │       ├── README.md
 │       └── LICENSE
 ├── docs/
@@ -267,7 +265,7 @@ Sections, top to bottom:
 
 The skill tree explains its numbers (module level includes untested concepts; coverage; the `level · correct/answers` concept format) with a help line and tooltips, and a collapsible "How levels work" note follows it. The page embeds `PLUGIN_VERSION`; when `settings.latestPluginVersion` is higher it shows a notice asking the learner to say "rebuild". A footer shows the plugin version (the `PLUGIN_VERSION` constant in the template) and the non-affiliation disclaimer. The template's `<title>` is `GCP Cert Coach`; `init` and `rebuild` replace it with `<certShortName> Cert Coach`. Calibration also shows the share of guesses (confidence 1).
 
-Mode and difficulty toggles write `meta/settings` from the page (the owner has write access). Everything else is written by Claude. The page subscribes once per collection with `onSnapshot`, uses a 10-second load timeout, and follows the artifact page contract (theme tokens, phone width, no external hosts except allowed CDNs and Google Fonts).
+Mode and difficulty toggles write `meta/settings` from the page (the owner has write access). Everything else is written by Claude. The page subscribes once per collection with `onSnapshot`, uses a 10-second load timeout, and follows the artifact page contract (theme tokens, phone width, system fonts only, no external hosts).
 
 ## 6. Mastery and readiness model
 

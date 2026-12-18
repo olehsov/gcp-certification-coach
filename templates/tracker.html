@@ -1,6 +1,5 @@
 <title>GCP Cert Coach</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: console-style study dashboard. Summary (readiness, plan) first, then exam-guide sections and
    the review queue, then the skill tree, then misconceptions, calibration, mocks and recent answers.
@@ -9,9 +8,9 @@
   --bg:#f4f6f9; --surface:#ffffff; --line:#dbe1ea; --fg:#17202b; --muted:#586477;
   --accent:#1d67d8; --accent-soft:#e2ecfc;
   --good:#18794a; --good-soft:#ddf2e6; --warn:#9a5a00; --warn-soft:#fcefd8; --bad:#b3261e; --bad-soft:#fce3e0; --idle:#7f8a9c; --idle-soft:#eaedf2;
-  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --display:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0e131a; --surface:#151c26; --line:#253040; --fg:#e5eaf1; --muted:#95a2b6;
@@ -225,7 +224,7 @@ const EN = {
   footer:"Not affiliated with or endorsed by Google or Anthropic."
 };
 const SCHEMA_VERSION = 1;
-const PLUGIN_VERSION = "0.3.0"; // keep equal to plugin.json "version" (checked in CI)
+const PLUGIN_VERSION = "0.3.1"; // keep equal to plugin.json "version" (checked in CI)
 const DAY = 864e5;
 const S = {settings:null, activities:[], modules:[], concepts:[], log:[], misconceptions:[], mocks:[], loaded:false, error:null, writeError:null};
 const $ = id => document.getElementById(id);

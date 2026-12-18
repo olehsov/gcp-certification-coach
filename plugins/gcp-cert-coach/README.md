@@ -1,7 +1,5 @@
 # GCP Certification Coach
 
-![GCP Certification Coach icon](assets/icon.png)
-
 GCP Certification Coach turns Claude into a study coach for Google Cloud certifications. It builds a skill tree from the official Google Skills learning path, explains topics and labs with links to public Google Cloud documentation, runs exam-style quizzes only on the modules you have completed, and measures readiness with a mastery model that rewards honest, consistent knowledge instead of lucky guesses. Progress lives in a private tracker page in your Claude account.
 
 Not affiliated with or endorsed by Google or Anthropic.
@@ -48,8 +46,8 @@ Use Sonnet for quizzes and daily learning and Opus for mock exams and hard topic
 
 ## What this plugin runs, sends and fetches
 
-- **Runs:** no scripts or executables. The plugin folder holds only Markdown, YAML, JSON and one PNG icon. The tracker page and the seed batches for the bundled certification pack ship as ready JSON files that Claude reads and writes to your tracker. The plugin has no hooks, MCP servers, connectors or telemetry.
-- **Fetches:** public Google Cloud documentation (`docs.cloud.google.com`, `cloud.google.com`), the public certification and exam-guide pages, and the Google Skills learning path page (`www.skills.google`). The tracker page loads its fonts from Google Fonts (`fonts.googleapis.com`).
+- **Runs:** no scripts or executables. Its instructions and data are Markdown, YAML and JSON files. The tracker page and the seed batches for the bundled certification pack ship as ready JSON files that Claude reads and writes to your tracker. The plugin has no hooks, MCP servers, connectors or telemetry.
+- **Fetches:** public Google Cloud documentation (`docs.cloud.google.com`, `cloud.google.com`), the public certification and exam-guide pages, and the Google Skills learning path page (`www.skills.google`). The tracker page uses the fonts already on your device and loads no external files.
 - **Optional browser check:** if you ask, Claude opens your Google Skills or Coursera progress page in the Claude desktop app's built-in browser, reads only completion state, and writes nothing until you confirm. You sign in yourself.
 - **Reads and writes:** only the database of your own private tracker artifact in your Claude account: levels, answers to practice questions, misconceptions, mock results, challenge summaries, settings and feedback notes. No names, emails, Google Cloud project ids or raw command output are stored.
 - **Sends elsewhere:** nothing. Feedback you give is saved only in your own tracker.

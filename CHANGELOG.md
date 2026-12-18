@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-18
+
+Directory compliance: icon moved to .claude-plugin/icon.png, icon field and all image references removed.
+
+### Changed
+
+- The icon is `.claude-plugin/icon.png` and is the only image in the plugin folder. `plugin.json` has no `icon` field, and the plugin README no longer shows the icon.
+- The tracker page uses system fonts and no longer links a Google Fonts stylesheet, so it loads nothing from other hosts. Its text looks slightly different; layout and data are unchanged. Existing trackers show the optional "new tracker page" notice; say "rebuild" to update.
+- `scripts/check-file-types.sh` fails on any image other than the icon, on any font, and on text in the plugin folder that names, links or embeds an image or font.
+
 ## [0.3.0] - 2026-11-11
 
 The directory refused 0.2.3 ("files outside the allowed types accepted only from Verified organizations"). The plugin folder now holds only Markdown, YAML, JSON and one PNG, detected by content.
