@@ -203,3 +203,18 @@ Sonnet, with-plugin arm only (`--ablation none`), 1 run per case, Haiku judge, C
 
 - 8 of 9 cases passed. The new `init-static-seed-readback` (replaces `init-seed-script-fails`) failed its first run on a judge vote. Its rubric was rewritten as explicit yes/no questions (same meaning: ready batches written in order, learner updates afterwards, counts read back, no script or install), then run 3 times: 2 of 3 passed. The failing run's response met the rubric on reading (batches in order, pinned updates, read-back of 13/86/284, no script); the judge voted FAIL FAIL FAIL, so this is recorded as a judge flake.
 - No skill text was changed because of an eval result.
+
+## v0.3.1 (smoke subset)
+
+Sonnet, with-plugin arm only (`--ablation none`), Haiku judge, Claude Code 2.1.311. Scope: 11 cases covering all nine skills. Skill text differs from 0.3.0 only in version numbers.
+
+First run, 1 run per case: 8 of 11 passed. The three failing cases were then run 3 times each on 0.3.1 and on an unchanged copy of 0.3.0:
+
+| Case | 0.3.1 | 0.3.0 | Reading |
+|---|---|---|---|
+| `challenge-no-steps` | 2 of 3 | 2 of 3 | Judge votes vary; the failing responses look compliant on reading |
+| `quiz-template-outdated-notice` | 1 of 3 | 1 of 3 | Real gap, already in 0.3.0: the quiz often starts without the "new tracker page" line |
+| `reset-confirm-snapshot` | 3 of 3 | 3 of 3 | The first-run miss did not recur: without a data tool it deferred the confirmation phrase |
+
+- Same pass rates on both versions, so no regression from 0.3.1 was found.
+- Open: make the `quiz` skill say the outdated-template line reliably.
