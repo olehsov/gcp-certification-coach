@@ -1,7 +1,7 @@
 {
  "title": "ACE Cert Coach",
  "certId": "ace",
- "pluginVersion": "0.3.1",
+ "pluginVersion": "0.3.2",
  "operations": 384,
  "batches": 8,
  "counts": {

@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-18
+
+Directory compliance: removed the bundled icon; the listing icon is managed in the directory portal.
+
+### Changed
+
+- `scripts/check-file-types.sh` fails on any image or font file in the plugin folder, without exceptions.
+- No change to skills, the tracker page or learner data apart from the version number.
+
 ## [0.3.1] - 2026-12-18
 
 Directory compliance: icon moved to .claude-plugin/icon.png, icon field and all image references removed.

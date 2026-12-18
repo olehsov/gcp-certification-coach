@@ -1,6 +1,6 @@
 {
  "format": "tracker-template",
- "version": "0.3.1",
+ "version": "0.3.2",
  "lines": [
   "<title>GCP Cert Coach</title>",
   "<meta name=\"claude:viewport-fit-sides\" content=\"cover\">",
@@ -228,7 +228,7 @@
   "  footer:\"Not affiliated with or endorsed by Google or Anthropic.\"",
   "};",
   "const SCHEMA_VERSION = 1;",
-  "const PLUGIN_VERSION = \"0.3.1\"; // keep equal to plugin.json \"version\" (checked in CI)",
+  "const PLUGIN_VERSION = \"0.3.2\"; // keep equal to plugin.json \"version\" (checked in CI)",
   "const DAY = 864e5;",
   "const S = {settings:null, activities:[], modules:[], concepts:[], log:[], misconceptions:[], mocks:[], loaded:false, error:null, writeError:null};",
   "const $ = id => document.getElementById(id);",

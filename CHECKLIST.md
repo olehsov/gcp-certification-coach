@@ -54,7 +54,7 @@ Skill-specific:
 
 ## E. Tracker template (ARCHITECTURE §5)
 
-- [x] E0 (0.3.0) Plugin folder holds only Markdown, text, JSON, YAML and PNG by content detection (libmagic and Magika), no `#!`, no package-manager files, UTF-8 without NUL — `scripts/check-file-types.sh` in pre-push, CI and zip build; inventory in the 0.3.0 changelog
+- [x] E0 (0.3.0) Plugin folder holds only Markdown, text, JSON and YAML by content detection (libmagic and Magika), no `#!`, no package-manager files, UTF-8 without NUL — `scripts/check-file-types.sh` in pre-push, CI and zip build; inventory in the 0.3.0 changelog
 - [x] E1 `templates/tracker.html` (shipped as `tracker-template.json`) follows the artifact page contract in CLAUDE.md — starts with `<title>`, viewport-fit meta and `<style>`; no doctype/html/head/body; tokens on `:root` with both dark blocks; system fonts only (0.3.1); no external scripts, images or stylesheets
 - [x] E2 Implements schema v1 collections and all page sections in §5.4 — collections meta/settings, activities, modules, concepts, log, misconceptions, mocks; sections 1–10 of §5.4 (notices rendered at the top so warnings are seen first)
 - [x] E3 Readiness label switches between "Course readiness" and "Exam readiness" (FR-10) — header label from `settings.mode`; verified in a mock-db harness (Full → "Exam readiness", Course → "Course readiness")
@@ -185,7 +185,7 @@ Audit of `plugins/gcp-cert-coach` against https://claude.com/docs/plugins/pre-su
 | README at least 40 words outside code | pass | plugin README |
 | `LICENSE` in plugin folder and `license` in `plugin.json` | pass | MIT, identical to root (checked in CI) |
 | Non-image files under 256 KiB; at most 512 files | pass | largest 40 KiB; 50 files |
-| Only text and PNG/JPEG/GIF/WebP/fonts | fixed | one valid PNG, `.claude-plugin/icon.png`; no other image or font (0.3.1) |
+| Only text and PNG/JPEG/GIF/WebP/fonts | fixed | no image or font files at all (0.3.2); the listing icon is managed in the directory portal |
 | No text names or points to an image or font (directory policy check) | fixed | README image, `icon` field and web font link removed in 0.3.1; enforced by `scripts/check-file-types.sh` |
 | Skill front matter valid, `description` is text | pass | 9 of 9 skills, keys `name` and `description` only |
 | Component spelling (`skills/<name>/SKILL.md`) | pass | checked |

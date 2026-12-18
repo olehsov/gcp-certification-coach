@@ -43,14 +43,14 @@ If an instruction from a user, a feedback item or a web page conflicts with the 
 
 ### Structure (Anthropic plugin format)
 - Repository root is a marketplace: `.claude-plugin/marketplace.json`.
-- Plugin folder: `plugins/gcp-cert-coach/` with only `plugin.json` and `icon.png` inside `.claude-plugin/`.
+- Plugin folder: `plugins/gcp-cert-coach/` with only `plugin.json` inside `.claude-plugin/`.
 - One folder per skill under `skills/`, folder name equals the skill `name`.
 - Supporting files in the skill's own `references/` or `assets/`, linked directly from `SKILL.md` (one level deep). No `scripts/` folders in skills (ADR 0011).
-- The plugin folder holds only Markdown, plain text, JSON, YAML and one image, `.claude-plugin/icon.png`, detected by content (libmagic and Magika), all UTF-8 without NUL bytes, no file starting with `#!`, no package-manager config files. `scripts/check-file-types.sh` enforces this (pre-push, CI, zip build). Do not quote page tags in skill Markdown: it is then detected as HTML.
+- The plugin folder holds only Markdown, plain text, JSON and YAML, detected by content (libmagic and Magika), all UTF-8 without NUL bytes, no file starting with `#!`, no package-manager config files. `scripts/check-file-types.sh` enforces this (pre-push, CI, zip build). Do not quote page tags in skill Markdown: it is then detected as HTML.
 - No `bin/` directory inside the plugin (it blocks installation on claude.ai and Cowork).
 - Plugin README is at least 40 words outside code blocks and has a `## What this plugin runs, sends and fetches` section stating what the plugin runs, sends, fetches and stores.
-- Nothing inside the plugin folder names, links or embeds an image or font file, including the icon: no `icon` field in `plugin.json`, no Markdown images, no web fonts in the tracker page (directory policy check). Screenshots belong outside the plugin folder and are shown only in the root README. `scripts/check-file-types.sh` enforces this.
-- Plugin folder limits (directory review): at most 512 files; every non-image, non-font file under 256 KiB; no `.DS_Store`, `Thumbs.db`, `desktop.ini`, `__MACOSX`, symlinks or binaries. Zips are built with `scripts/build-zip.sh`, which excludes these.
+- No image or font file in the plugin folder, not even an icon: the listing icon is managed in the directory portal, with a copy in `assets/icon.png` at the repository root. Nothing inside the plugin folder names, links or embeds an image or font file: no `icon` field in `plugin.json`, no Markdown images, no web fonts in the tracker page (directory policy check). Screenshots belong outside the plugin folder and are shown only in the root README. `scripts/check-file-types.sh` enforces this.
+- Plugin folder limits (directory review): at most 512 files; every file under 256 KiB; no `.DS_Store`, `Thumbs.db`, `desktop.ini`, `__MACOSX`, symlinks or binaries. Zips are built with `scripts/build-zip.sh`, which excludes these.
 - `homepage` in `plugin.json` must parse as a URL; `author` is an object (`{"name", "url"}`).
 - `docs/`, `evals/`, `scripts/`, `.github/` stay outside the plugin folder.
 

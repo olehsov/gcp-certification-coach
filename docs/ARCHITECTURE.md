@@ -80,12 +80,14 @@ gcp-certification-coach/
 │   ├── PRD.md
 │   ├── ARCHITECTURE.md
 │   └── adr/
+├── assets/
+│   └── icon.png                      # listing icon for the directory portal (not shipped)
 ├── evals/                            # cases for `claude plugin eval`
 ├── templates/
 │   └── tracker.html                  # the only place the tracker page is edited (not shipped)
 ├── scripts/
 │   ├── build-plugin-data.py          # templates/tracker.html + ACE pack -> template JSON and seed batches
-│   ├── check-file-types.sh           # plugin folder: only Markdown, text, JSON, YAML, images (libmagic + Magika)
+│   ├── check-file-types.sh           # plugin folder: only Markdown, text, JSON, YAML (libmagic + Magika)
 │   ├── check-privacy.sh              # generic patterns + personal denylist outside the repo
 │   ├── privacy-allowlist.txt         # narrowly scoped false-positive rules, each commented
 │   ├── setup-hooks.sh                # git config core.hooksPath .githooks (idempotent)

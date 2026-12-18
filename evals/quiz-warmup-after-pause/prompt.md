@@ -16,9 +16,9 @@ This environment has no artifact data tool, so here is a read-only export of eve
 {
  "meta/settings": {
   "schemaVersion": 1,
-  "pluginVersion": "0.3.1",
-  "templateVersion": "0.3.1",
-  "latestPluginVersion": "0.3.1",
+  "pluginVersion": "0.3.2",
+  "templateVersion": "0.3.2",
+  "latestPluginVersion": "0.3.2",
   "certId": "ace",
   "certName": "Associate Cloud Engineer",
   "certShortName": "ACE",

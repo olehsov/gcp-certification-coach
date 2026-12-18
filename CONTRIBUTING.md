@@ -15,11 +15,12 @@ Optional: create a personal denylist at `~/.config/gcp-cert-coach/denylist.txt` 
 
 ## Repository layout
 
-- `plugins/gcp-cert-coach/`: everything users install (manifest, skills, README, LICENSE, icon). Nothing else goes here.
+- `plugins/gcp-cert-coach/`: everything users install (manifest, skills, README, LICENSE). Nothing else goes here.
+- `assets/icon.png`: the listing icon, uploaded by hand in the directory portal. It is never shipped in the plugin folder.
 - `docs/`, `evals/`, `scripts/`, `.github/`: outside the plugin folder.
 - One folder per skill under `skills/`, named like the skill. Supporting files sit in that skill's `references/`, `assets/` or `scripts/` and are linked from its `SKILL.md`. Skills never read another skill's folder (ADR 0006); the few shared files are copied and kept identical by `scripts/check-consistency.sh`.
 - The tracker page is edited only in `templates/tracker.html` (open it in a browser to preview). After every change run `python3 scripts/build-plugin-data.py` (needs PyYAML), which regenerates `skills/init/assets/tracker-template.json` and its byte-identical copy in `skills/rebuild/assets/`; never edit the JSON by hand. The pre-push hook and CI run `scripts/check-consistency.sh`, which fails when the shipped JSON differs from a fresh run. The same duplication rule applies to `references/browser-progress-check.md`, edited in `init` and copied to `progress` (only line 3, the cross-reference, differs).
-- The plugin folder holds only Markdown, YAML, JSON and one image, `.claude-plugin/icon.png` (no HTML, scripts, lockfiles, other images or fonts; ADR 0011), and no file in it may name, link or embed an image or font. `scripts/check-file-types.sh --inventory` shows what libmagic and Magika detect; it runs in the pre-push hook, CI and `build-zip.sh` (`pip install magika==1.0.3`). Do not quote page tags in skill Markdown: content detection reads such a file as HTML.
+- The plugin folder holds only Markdown, YAML and JSON (no HTML, scripts, lockfiles, images or fonts, not even an icon; ADR 0011), and no file in it may name, link or embed an image or font. `scripts/check-file-types.sh --inventory` shows what libmagic and Magika detect; it runs in the pre-push hook, CI and `build-zip.sh` (`pip install magika==1.0.3`). Do not quote page tags in skill Markdown: content detection reads such a file as HTML.
 
 ## Adding a certification pack
 

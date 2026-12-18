@@ -44,7 +44,7 @@ jobs:
       - name: Install PyYAML and Magika (pinned)
         run: python3 -m pip install pyyaml==6.0.3 magika==1.0.3
 
-      - name: File types (plugin folder holds only Markdown, text, JSON, YAML, one icon)
+      - name: File types (plugin folder holds only Markdown, text, JSON, YAML)
         run: scripts/check-file-types.sh --require-magika --inventory
 
       - name: Consistency (template copies, generated data, shared references, versions)
